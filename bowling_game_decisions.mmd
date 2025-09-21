@@ -1,0 +1,29 @@
+flowchart TD
+    A["create_frame(rolls)"] --> B{"tenth_frame?"}
+    
+    B -->|YES| C["Frame::Tenth"]
+    B -->|NO| D{"strike?(rolls)"}
+    
+    D -->|YES| E["Frame::Strike"]
+    D -->|NO| F{"spare?(rolls)"}
+    
+    F -->|YES| G["Frame::Spare"]
+    F -->|NO| H["Frame::Regular"]
+    
+    I["calculate_bonus_score()"] --> J{"frame.strike?"}
+    
+    J -->|YES| K{"tenth_frame?"}
+    J -->|NO| L{"frame.spare?"}
+    
+    K -->|YES| M["bonus = 0"]
+    K -->|NO| N["get next 2 rolls"]
+    
+    L -->|YES| O{"tenth_frame?"}
+    L -->|NO| P["bonus = 0"]
+    
+    O -->|YES| Q["bonus = 0"]
+    O -->|NO| R["get next 1 roll"]
+    
+    N --> S["bonus = sum of 2 rolls"]
+    R --> T["bonus = sum of 1 roll"]
+

@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 
 # Specify Ruby version for consistency across environments
-ruby '3.3.8'
+ruby '3.3.5'
 
 # Core gems
 gem 'rake', '~> 13.0'

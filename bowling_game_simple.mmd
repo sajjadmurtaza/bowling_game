@@ -1,0 +1,23 @@
+flowchart TD
+    A["🎳 INPUT<br/>[[5,3], [10], [4,6]]"] --> B["Convenience.score()"]
+    
+    B --> C["validate_input!()"]
+    C --> D["Game.new()"]
+    
+    D --> E["Process Each Frame"]
+    
+    E --> F1["Frame 1: [5,3]<br/>→ Regular"]
+    E --> F2["Frame 2: [10]<br/>→ Strike"]
+    E --> F3["Frame 3: [4,6]<br/>→ Spare"]
+    
+    F1 --> G["BowlingScorer.calculate()"]
+    F2 --> G
+    F3 --> G
+    
+    G --> H1["Frame 0: Regular([5,3])<br/>base: 8, bonus: 0<br/>total: 8"]
+    G --> H2["Frame 1: Strike([10])<br/>base: 10, bonus: 10<br/>total: 20"]
+    G --> H3["Frame 2: Spare([4,6])<br/>base: 10, bonus: 0<br/>total: 10"]
+    
+    H1 --> I["🎯 RESULT: 38"]
+    H2 --> I
+    H3 --> I
