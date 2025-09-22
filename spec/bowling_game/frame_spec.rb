@@ -89,6 +89,33 @@ RSpec.describe BowlingGame::Frame do
           described_class.new([10, 0])
         end.to raise_error(ArgumentError, 'Strike frame must have exactly one roll of 10')
       end
+
+      it 'rejects invalid no-tap strike' do
+        config = BowlingGame::Config.no_tap
+        expect do
+          described_class.new([8], config)
+        end.to raise_error(ArgumentError, 'Strike frame must have first roll of at least 9')
+      end
+
+      it 'rejects empty rolls' do
+        expect do
+          described_class.new([])
+        end.to raise_error(ArgumentError, 'Strike frame cannot have empty rolls')
+      end
+
+      it 'rejects too many rolls in candlepin' do
+        config = BowlingGame::Config.candlepin
+        expect do
+          described_class.new([10, 0, 0, 0], config)
+        end.to raise_error(ArgumentError, 'Strike frame cannot exceed 3 rolls')
+      end
+
+      it 'accepts valid candlepin strike with remaining rolls' do
+        config = BowlingGame::Config.candlepin
+        expect do
+          described_class.new([10, 0, 0], config)
+        end.not_to raise_error
+      end
     end
 
     describe '#strike?' do
@@ -128,6 +155,13 @@ RSpec.describe BowlingGame::Frame do
         expect do
           described_class.new([5, 5, 0])
         end.to raise_error(ArgumentError, 'Spare frame must have exactly 2 rolls summing to 10')
+      end
+
+      it 'rejects invalid candlepin spare' do
+        config = BowlingGame::Config.candlepin
+        expect do
+          described_class.new([2, 3], config)
+        end.to raise_error(ArgumentError, 'Spare frame must have 2-3 rolls summing to 10')
       end
     end
 
@@ -178,6 +212,12 @@ RSpec.describe BowlingGame::Frame do
             described_class.new([6, 5])
           end.to raise_error(ArgumentError, 'First two rolls cannot exceed 10 pins in tenth frame')
         end
+
+        it 'rejects invalid second roll after strike' do
+          expect do
+            described_class.new([10, 11])
+          end.to raise_error(ArgumentError, 'Invalid second roll after strike in tenth frame')
+        end
       end
 
       context 'with three rolls' do
@@ -203,6 +243,12 @@ RSpec.describe BowlingGame::Frame do
           expect do
             described_class.new([10, 6, 5])
           end.to raise_error(ArgumentError, 'Invalid roll combination in tenth frame after strike')
+        end
+
+        it 'rejects invalid third roll after spare' do
+          expect do
+            described_class.new([7, 3, 11])
+          end.to raise_error(ArgumentError, 'Invalid third roll after spare in tenth frame')
         end
       end
 

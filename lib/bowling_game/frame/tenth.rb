@@ -6,17 +6,21 @@ module BowlingGame
   module Frame
     # Tenth frame (special rules for strikes and spares)
     class Tenth < Base
-      def initialize(rolls)
+      def initialize(rolls, config = nil)
         super
         validate_rolls!
       end
 
       def strike?
-        rolls.first == MAX_PINS
+        return false if rolls.empty?
+
+        config.strike?([rolls.first])
       end
 
       def spare?
-        !strike? && rolls.length >= 2 && rolls[0] + rolls[1] == MAX_PINS
+        return false if strike? || rolls.length < 2
+
+        config.spare?(rolls[0..1])
       end
 
       # Tenth frame doesn't provide bonus to other frames
@@ -46,16 +50,16 @@ module BowlingGame
       end
 
       def validate_single_roll!
-        return unless rolls.first >= MAX_PINS
+        return unless rolls.first >= config.strike_threshold
 
-        raise ArgumentError, 'Tenth frame with one roll must be less than 10 (incomplete)'
+        raise ArgumentError, "Tenth frame with one roll must be less than #{config.strike_threshold} (incomplete)"
       end
 
       def validate_two_rolls!
         if strike_in_first_roll?
           validate_second_roll_after_strike!
-        elsif rolls.sum > MAX_PINS
-          raise ArgumentError, 'First two rolls cannot exceed 10 pins in tenth frame'
+        elsif rolls.sum > config.max_pins
+          raise ArgumentError, "First two rolls cannot exceed #{config.max_pins} pins in tenth frame"
         end
       end
 
@@ -70,13 +74,13 @@ module BowlingGame
       end
 
       def validate_second_roll_after_strike!
-        return if rolls[1].between?(0, MAX_PINS)
+        return if rolls[1].between?(0, config.max_pins)
 
         raise ArgumentError, 'Invalid second roll after strike in tenth frame'
       end
 
       def validate_third_roll_after_spare!
-        return if rolls[2].between?(0, MAX_PINS)
+        return if rolls[2].between?(0, config.max_pins)
 
         raise ArgumentError, 'Invalid third roll after spare in tenth frame'
       end
@@ -86,21 +90,25 @@ module BowlingGame
         third_roll = rolls[2]
 
         # If second roll is a strike, third can be anything
-        return if second_roll == MAX_PINS
+        return if second_roll >= config.strike_threshold
 
-        # If second roll is not a strike, second + third cannot exceed 10
-        # unless third roll is after a spare (second + third == 10)
-        return unless second_roll + third_roll > MAX_PINS
+        # If second roll is not a strike, second + third cannot exceed max pins
+        # unless third roll is after a spare (second + third == max_pins)
+        return unless second_roll + third_roll > config.max_pins
 
         raise ArgumentError, 'Invalid roll combination in tenth frame after strike'
       end
 
       def strike_in_first_roll?
-        rolls.first == MAX_PINS
+        return false if rolls.empty?
+
+        config.strike?([rolls.first])
       end
 
       def spare_in_first_two_rolls?
-        rolls[0] + rolls[1] == MAX_PINS
+        return false if rolls.length < 2
+
+        rolls[0] + rolls[1] == config.max_pins
       end
     end
   end

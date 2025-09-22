@@ -8,6 +8,7 @@ module BowlingGame
 end
 
 # Require all the necessary files
+require_relative 'bowling_game/config'
 require_relative 'bowling_game/frame'
 require_relative 'bowling_game/bowling_scorer'
 require_relative 'bowling_game/game'

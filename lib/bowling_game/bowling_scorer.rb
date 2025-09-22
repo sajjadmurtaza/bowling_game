@@ -5,12 +5,11 @@ module BowlingGame
   # Follows Single Responsibility Principle - only handles score calculation
   # Uses Dependency Injection for testability
   class BowlingScorer
-    MAX_FRAMES = 10
+    attr_reader :frames, :config
 
-    attr_reader :frames
-
-    def initialize(frames)
+    def initialize(frames, config = nil)
       @frames = frames.freeze
+      @config = config || Config.ten_pin
     end
 
     # Calculate total score for all frames
@@ -70,11 +69,11 @@ module BowlingGame
       pins.take(pins_needed)
     end
 
-    # Check if frame index represents the tenth frame
+    # Check if frame index represents the last frame
     # @param frame_index [Integer] Frame index (0-based)
-    # @return [Boolean] True if tenth frame
+    # @return [Boolean] True if last frame
     def tenth_frame?(frame_index)
-      frame_index == MAX_FRAMES - 1
+      frame_index == config.max_frames - 1
     end
   end
 end

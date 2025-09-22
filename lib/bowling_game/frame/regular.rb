@@ -6,7 +6,7 @@ module BowlingGame
   module Frame
     # Regular frame (no strike or spare)
     class Regular < Base
-      def initialize(rolls)
+      def initialize(rolls, config = nil)
         super
         validate_rolls!
       end
@@ -14,11 +14,11 @@ module BowlingGame
       private
 
       def validate_rolls!
-        raise ArgumentError, 'Regular frame cannot have more than 2 rolls' if rolls.length > 2
+        raise ArgumentError, "Regular frame cannot have more than #{config.max_rolls_per_frame} rolls" if rolls.length > config.max_rolls_per_frame
 
-        return unless rolls.sum > MAX_PINS
+        return unless rolls.sum > config.max_pins
 
-        raise ArgumentError, 'Cannot knock down more than 10 pins in regular frame'
+        raise ArgumentError, "Cannot knock down more than #{config.max_pins} pins in regular frame"
       end
     end
   end

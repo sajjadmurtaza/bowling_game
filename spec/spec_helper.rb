@@ -5,6 +5,26 @@ SimpleCov.start do
   add_filter '/spec/'
   add_group 'Library', 'lib'
   minimum_coverage 90
+  track_files 'lib/**/*.rb'
+
+  at_exit do
+    SimpleCov.result.format!
+    coverage_percent = SimpleCov.result.covered_percent
+    puts "\nCoverage: #{format('%.2f', coverage_percent)}%"
+
+    # Show uncovered lines
+    SimpleCov.result.files.each do |file|
+      next if (file.covered_percent - 100.0).abs < 0.0001
+
+      puts "\n#{file.filename}:"
+      puts "  Coverage: #{format('%.2f', file.covered_percent)}%"
+      file.lines.each do |line|
+        next if line.covered?
+
+        puts "  Line #{line.number}: #{line.source.strip}"
+      end
+    end
+  end
 end
 
 require_relative '../lib/bowling_game'

@@ -5,12 +5,11 @@ module BowlingGame
     # Base class for all frame types
     # Follows Open/Closed Principle - open for extension, closed for modification
     class Base
-      MAX_PINS = 10
+      attr_reader :rolls, :config
 
-      attr_reader :rolls
-
-      def initialize(rolls)
+      def initialize(rolls, config = nil)
         @rolls = rolls.freeze
+        @config = config || Config.ten_pin
       end
 
       # Calculate base score for this frame (sum of pins knocked down)
