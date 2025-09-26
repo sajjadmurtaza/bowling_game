@@ -28,9 +28,10 @@ module BowlingGame
         if rolls.first < config.strike_threshold
           if config.strike_threshold == 10 && config.max_rolls_per_frame == 2
             raise ArgumentError, 'Strike frame must have exactly one roll of 10'
-          else
-            raise ArgumentError, "Strike frame must have first roll of at least #{config.strike_threshold}"
           end
+
+          raise ArgumentError, "Strike frame must have first roll of at least #{config.strike_threshold}"
+
         end
 
         # Check roll count
@@ -38,9 +39,9 @@ module BowlingGame
           raise ArgumentError, 'Strike frame must have exactly one roll of 10'
         end
 
-        if rolls.length > config.max_rolls_per_frame
-          raise ArgumentError, "Strike frame cannot exceed #{config.max_rolls_per_frame} rolls"
-        end
+        return unless rolls.length > config.max_rolls_per_frame
+
+        raise ArgumentError, "Strike frame cannot exceed #{config.max_rolls_per_frame} rolls"
       end
     end
   end

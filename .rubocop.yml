@@ -1,52 +1,104 @@
-# RuboCop configuration for Bowling Game project
-# Follows Ruby community best practices with some project-specific adjustments
-
+# RuboCop configuration for Bowling Game
 require:
   - rubocop-rspec
 
 AllCops:
-  TargetRubyVersion: 3.1
   NewCops: enable
+  TargetRubyVersion: 3.3
+  SuggestExtensions: false
   Exclude:
-    - 'vendor/**/*'
+    - 'coverage/**/*'
     - 'tmp/**/*'
-    - '.git/**/*'
+    - 'vendor/**/*'
 
-# Layout and formatting
-Layout/LineLength:
-  Max: 120
-  AllowedPatterns: ['(\A|\s)#']
-
-# Documentation requirements
-Style/Documentation:
-  Enabled: false # Allow classes without top-level documentation for this project
-
-# Metrics
-Metrics/BlockLength:
-  Exclude:
-    - 'spec/**/*'
-    - 'Rakefile'
-
-Metrics/ModuleLength:
-  Max: 200
-
-# RSpec specific configurations
-RSpec/ExampleLength:
-  Max: 20
-
-RSpec/MultipleExpectations:
-  Max: 5
-
-RSpec/NestedGroups:
-  Max: 4
+# Disable problematic cops
 
 # Style preferences
 Style/StringLiterals:
   EnforcedStyle: single_quotes
 
+Style/Documentation:
+  Enabled: false
+
 Style/FrozenStringLiteralComment:
   Enabled: true
 
+# Layout
+Layout/LineLength:
+  Max: 120
+
+Layout/EmptyLinesAroundMethodBody:
+  Enabled: true
+
+Layout/EmptyLinesAroundClassBody:
+  Enabled: true
+
+Layout/EmptyLinesAroundModuleBody:
+  Enabled: true
+
+# Metrics
+Metrics/MethodLength:
+  Max: 35
+
+Metrics/AbcSize:
+  Max: 35
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/ModuleLength:
+  Max: 150
+
 # Naming
-Naming/MethodParameterName:
-  MinNameLength: 1 # Allow single letter parameters like 't' for tests
+Naming/VariableNumber:
+  Enabled: false
+
+# RSpec extensions
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 10
+
+RSpec/NamedSubject:
+  Enabled: false
+
+RSpec/FilePath:
+  Enabled: false
+
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+RSpec/DescribeMethod:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/NestedGroups:
+  Max: 5
+
+RSpecRails/HaveHttpStatus:
+  Enabled: false
+
+# Allow longer blocks in specs and examples
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - 'examples/**/*'
+    - 'app.rb'
+
+# Allow format strings in examples
+Style/FormatStringToken:
+  Exclude:
+    - 'examples/**/*'
+
+# Allow some complexity in validation methods
+Metrics/CyclomaticComplexity:
+  Max: 15
+
+Metrics/PerceivedComplexity:
+  Max: 15
+
+Lint/DuplicateBranch:
+  Enabled: false

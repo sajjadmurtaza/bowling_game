@@ -17,7 +17,8 @@ module BowlingGame
       new
     end
 
-    def self.three_roll  # Covers both candlepin and duckpin
+    # Covers both candlepin and duckpin
+    def self.three_roll
       new(max_rolls_per_frame: 3)
     end
 

@@ -48,7 +48,7 @@ end
 
 # 5. Simple API examples
 puts "\n5. 🎯 SIMPLE API"
-puts "   All bowling types with minimal code:"
+puts '   All bowling types with minimal code:'
 
 puts "\n6. 📖 CLEAR DOCUMENTATION"
 puts '   Every method now has clear examples:'

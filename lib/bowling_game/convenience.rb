@@ -54,7 +54,8 @@ module BowlingGame
     def self.validate_input!(frames_data)
       raise ArgumentError, 'Input must be an array' unless frames_data.is_a?(Array)
       raise ArgumentError, 'Input cannot be empty' if frames_data.empty?
-      # Note: Frame count validation is done by Game class based on configuration
+
+      # NOTE: Frame count validation is done by Game class based on configuration
 
       frames_data.each_with_index do |frame_rolls, index|
         raise ArgumentError, "Frame #{index + 1} must be an array" unless frame_rolls.is_a?(Array)

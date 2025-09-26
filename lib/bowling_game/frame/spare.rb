@@ -22,14 +22,16 @@ module BowlingGame
       private
 
       def validate_rolls!
-        unless rolls.length >= 2 && rolls.length <= config.max_rolls_per_frame &&
+        unless rolls.length.between?(2, config.max_rolls_per_frame) &&
                rolls.sum == config.max_pins && !config.strike?(rolls)
           # Backward compatibility: use original message for ten-pin
           if config.max_rolls_per_frame == 2 && config.max_pins == 10
             raise ArgumentError, 'Spare frame must have exactly 2 rolls summing to 10'
-          else
-            raise ArgumentError, "Spare frame must have 2-#{config.max_rolls_per_frame} rolls summing to #{config.max_pins}"
           end
+
+          raise ArgumentError,
+                "Spare frame must have 2-#{config.max_rolls_per_frame} rolls summing to #{config.max_pins}"
+
         end
       end
     end

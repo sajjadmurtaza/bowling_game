@@ -14,7 +14,10 @@ module BowlingGame
       private
 
       def validate_rolls!
-        raise ArgumentError, "Regular frame cannot have more than #{config.max_rolls_per_frame} rolls" if rolls.length > config.max_rolls_per_frame
+        if rolls.length > config.max_rolls_per_frame
+          raise ArgumentError,
+                "Regular frame cannot have more than #{config.max_rolls_per_frame} rolls"
+        end
 
         return unless rolls.sum > config.max_pins
 
