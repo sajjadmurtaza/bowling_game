@@ -81,6 +81,9 @@ RSpec/NestedGroups:
 RSpecRails/HaveHttpStatus:
   Enabled: false
 
+RSpec/DescribeClass:
+  Enabled: false
+
 # Allow longer blocks in specs and examples
 Metrics/BlockLength:
   Exclude:

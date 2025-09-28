@@ -98,5 +98,32 @@ RSpec.describe BowlingWebApp do
       response = JSON.parse(last_response.body)
       expect(response['error']).to eq('Invalid frame data format')
     end
+
+    it 'handles missing frames parameter' do
+      get '/api/score', type: 'ten_pin'
+
+      expect(last_response.status).to eq(200)
+      response = JSON.parse(last_response.body)
+      expect(response['error']).to include('Calculation error')
+    end
+
+    it 'handles calculation errors' do
+      # Force a StandardError by creating frames that will cause issues
+      allow(BowlingGame::Convenience).to receive(:score).and_raise(StandardError, 'Test error')
+
+      get '/api/score', frames: '[[5,3]]', type: 'ten_pin'
+
+      expect(last_response.status).to eq(200)
+      response = JSON.parse(last_response.body)
+      expect(response['error']).to eq('Calculation error: Test error')
+    end
+
+    it 'handles ArgumentError from invalid frames' do
+      get '/api/score', frames: '[[15,3]]', type: 'ten_pin'
+
+      expect(last_response.status).to eq(200)
+      response = JSON.parse(last_response.body)
+      expect(response['error']).to include('Invalid pin count')
+    end
   end
 end

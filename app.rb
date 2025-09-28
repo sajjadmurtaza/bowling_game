@@ -19,17 +19,16 @@ class BowlingWebApp < Sinatra::Base
     content_type :json
 
     begin
-      bowling_type = (params['type'] || 'ten_pin').to_sym
+      bowling_type = params['type'] || 'ten_pin'
       frames_data = JSON.parse(params['frames'])
 
       # Validate input
       return { error: 'No frames provided' }.to_json if frames_data.empty?
 
-      # Calculate score using the bowling game library
-      score = BowlingGame::Convenience.score(frames_data, type: bowling_type)
-
-      # Calculate frame-by-frame breakdown
-      breakdown = calculate_breakdown(frames_data, bowling_type)
+      # Calculate score and breakdown using existing components
+      score = BowlingGame::Convenience.score(frames_data, type: bowling_type.to_sym)
+      game = BowlingGame::Convenience.create_game(frames_data, type: bowling_type.to_sym)
+      breakdown = BowlingGame::BowlingScorer.new(game.frames).calculate_breakdown
 
       {
         score: score,
@@ -73,70 +72,6 @@ class BowlingWebApp < Sinatra::Base
         no_tap: 'No-tap bowling (9+ counts as strike)'
       }
     }.to_json
-  end
-
-  private
-
-  def calculate_breakdown(frames_data, bowling_type)
-    config = get_config(bowling_type)
-    breakdown = []
-
-    frames_data.each_with_index do |frame_rolls, index|
-      base_score = frame_rolls.sum
-      is_strike = config.strike?(frame_rolls)
-      is_spare = !is_strike && frame_rolls.sum == config.max_pins
-
-      if is_strike
-        bonus = get_next_rolls(frames_data, index + 1, 2)
-        breakdown << {
-          frame: index + 1,
-          rolls: frame_rolls,
-          score: base_score + bonus.sum,
-          type: 'strike'
-        }
-      elsif is_spare
-        bonus = get_next_rolls(frames_data, index + 1, 1)
-        breakdown << {
-          frame: index + 1,
-          rolls: frame_rolls,
-          score: base_score + bonus.sum,
-          type: 'spare'
-        }
-      else
-        breakdown << {
-          frame: index + 1,
-          rolls: frame_rolls,
-          score: base_score,
-          type: 'regular'
-        }
-      end
-    end
-
-    breakdown
-  end
-
-  def get_next_rolls(all_frames, start_frame_index, count)
-    rolls = []
-    current_frame = start_frame_index
-
-    while rolls.length < count && current_frame < all_frames.length
-      frame_rolls = all_frames[current_frame]
-      needed = count - rolls.length
-      rolls.concat(frame_rolls.take(needed))
-      current_frame += 1
-    end
-
-    rolls.take(count)
-  end
-
-  def get_config(bowling_type)
-    case bowling_type
-    when :ten_pin then BowlingGame::Config.ten_pin
-    when :candlepin then BowlingGame::Config.candlepin
-    when :duckpin then BowlingGame::Config.duckpin
-    when :no_tap then BowlingGame::Config.no_tap
-    else BowlingGame::Config.ten_pin
-    end
   end
 end
 

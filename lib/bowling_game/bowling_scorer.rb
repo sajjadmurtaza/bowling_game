@@ -24,6 +24,28 @@ module BowlingGame
       total_score
     end
 
+    # Calculate frame-by-frame breakdown with running totals
+    # @return [Array<Hash>] Array of frame breakdown data
+    def calculate_breakdown
+      breakdown = []
+      running_total = 0
+
+      frames.each_with_index do |frame, index|
+        frame_score = calculate_frame_score(frame, index)
+        running_total += frame_score
+
+        breakdown << {
+          frame: index + 1,
+          score: frame_score,
+          running_total: running_total,
+          type: determine_frame_type(frame),
+          rolls: frame.rolls
+        }
+      end
+
+      breakdown
+    end
+
     private
 
     # Calculate score for a specific frame including bonuses
@@ -74,6 +96,18 @@ module BowlingGame
     # @return [Boolean] True if last frame
     def tenth_frame?(frame_index)
       frame_index == config.max_frames - 1
+    end
+
+    # Determine the type of frame for display purposes
+    # @param frame [Frame::Base] Frame to categorize
+    # @return [String] Frame type string
+    def determine_frame_type(frame)
+      case frame
+      when Frame::Strike then 'strike'
+      when Frame::Spare then 'spare'
+      when Frame::Tenth then 'tenth'
+      else 'regular'
+      end
     end
   end
 end

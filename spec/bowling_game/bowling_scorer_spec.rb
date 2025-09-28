@@ -233,4 +233,59 @@ RSpec.describe BowlingGame::BowlingScorer do
       expect(scorer.send(:tenth_frame?, 8)).to be false # 9th frame
     end
   end
+
+  describe '#calculate_breakdown' do
+    let(:frames) do
+      [
+        BowlingGame::Frame::Regular.new([5, 3]),
+        BowlingGame::Frame::Strike.new([10]),
+        BowlingGame::Frame::Spare.new([4, 6])
+      ]
+    end
+    let(:scorer) { described_class.new(frames) }
+    let(:breakdown) { scorer.calculate_breakdown }
+
+    it 'returns breakdown as array with correct length' do
+      expect(breakdown).to be_an(Array)
+      expect(breakdown.length).to eq(3)
+    end
+
+    it 'includes correct data for regular frame' do
+      expect(breakdown[0]).to include(
+        frame: 1,
+        score: 8,
+        running_total: 8,
+        type: 'regular',
+        rolls: [5, 3]
+      )
+    end
+
+    it 'includes correct data for strike frame with bonus' do
+      expect(breakdown[1]).to include(
+        frame: 2,
+        score: 20,
+        running_total: 28,
+        type: 'strike',
+        rolls: [10]
+      )
+    end
+
+    it 'includes correct data for spare frame' do
+      expect(breakdown[2]).to include(
+        frame: 3,
+        score: 10,
+        running_total: 38,
+        type: 'spare',
+        rolls: [4, 6]
+      )
+    end
+
+    it 'handles tenth frame type correctly' do
+      tenth_frame = BowlingGame::Frame::Tenth.new([10, 5, 3])
+      tenth_scorer = described_class.new([tenth_frame])
+
+      breakdown = tenth_scorer.calculate_breakdown
+      expect(breakdown[0][:type]).to eq('tenth')
+    end
+  end
 end
