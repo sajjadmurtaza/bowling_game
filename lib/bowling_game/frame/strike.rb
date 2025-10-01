@@ -22,26 +22,33 @@ module BowlingGame
       private
 
       def validate_rolls!
+        ensure_not_empty!
+        ensure_valid_strike!
+        ensure_valid_roll_count!
+      end
+
+      def ensure_not_empty!
         raise ArgumentError, 'Strike frame cannot have empty rolls' if rolls.empty?
+      end
 
-        # Check first roll meets strike threshold
-        if rolls.first < config.strike_threshold
-          if config.strike_threshold == 10 && config.max_rolls_per_frame == 2
-            raise ArgumentError, 'Strike frame must have exactly one roll of 10'
-          end
+      def ensure_valid_strike!
+        return if rolls.first >= config.strike_threshold
 
-          raise ArgumentError, "Strike frame must have first roll of at least #{config.strike_threshold}"
+        raise ArgumentError, "Strike frame must have first roll of at least #{config.strike_threshold}"
+      end
 
-        end
+      def ensure_valid_roll_count!
+        return if valid_roll_count?
 
-        # Check roll count
-        if config.max_rolls_per_frame == 2 && rolls.length != 1
-          raise ArgumentError, 'Strike frame must have exactly one roll of 10'
-        end
+        raise ArgumentError, "Strike frame: too many rolls (max: #{config.max_rolls_per_frame})"
+      end
 
-        return unless rolls.length > config.max_rolls_per_frame
+      def valid_roll_count?
+        # Ten-pin bowling: strikes must have exactly 1 roll
+        return rolls.length == 1 if config.max_rolls_per_frame == 2
 
-        raise ArgumentError, "Strike frame cannot exceed #{config.max_rolls_per_frame} rolls"
+        # Other bowling types: check max rolls
+        rolls.length <= config.max_rolls_per_frame
       end
     end
   end

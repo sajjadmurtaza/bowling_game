@@ -84,6 +84,10 @@ RSpecRails/HaveHttpStatus:
 RSpec/DescribeClass:
   Enabled: false
 
+# Disable Capybara cops as we don't use Capybara
+Capybara:
+  Enabled: false
+
 # Allow longer blocks in specs and examples
 Metrics/BlockLength:
   Exclude:

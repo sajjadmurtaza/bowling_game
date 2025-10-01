@@ -14,14 +14,20 @@ module BowlingGame
       private
 
       def validate_rolls!
-        if rolls.length > config.max_rolls_per_frame
-          raise ArgumentError,
-                "Regular frame cannot have more than #{config.max_rolls_per_frame} rolls"
-        end
+        ensure_valid_roll_count!
+        ensure_valid_pin_total!
+      end
 
-        return unless rolls.sum > config.max_pins
+      def ensure_valid_roll_count!
+        return if rolls.length <= config.max_rolls_per_frame
 
-        raise ArgumentError, "Cannot knock down more than #{config.max_pins} pins in regular frame"
+        raise ArgumentError, "Regular frame: too many rolls (max: #{config.max_rolls_per_frame})"
+      end
+
+      def ensure_valid_pin_total!
+        return if rolls.sum <= config.max_pins
+
+        raise ArgumentError, "Regular frame: too many pins (max: #{config.max_pins})"
       end
     end
   end

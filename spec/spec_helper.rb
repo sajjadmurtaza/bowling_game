@@ -29,6 +29,23 @@ end
 
 require_relative '../lib/bowling_game'
 
+# Custom matcher for HTTP status
+RSpec::Matchers.define :have_http_status do |expected|
+  match do |response|
+    status_code = case expected
+                  when :ok then 200
+                  when :not_found then 404
+                  when :bad_request then 400
+                  else expected
+                  end
+    response.status == status_code
+  end
+
+  failure_message do |response|
+    "expected response to have status #{expected} but got #{response.status}"
+  end
+end
+
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
   config.example_status_persistence_file_path = '.rspec_status'

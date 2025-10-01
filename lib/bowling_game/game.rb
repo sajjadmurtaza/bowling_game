@@ -68,8 +68,8 @@ module BowlingGame
       raise ArgumentError, 'Rolls cannot be empty' if rolls.empty?
 
       # Check each roll is valid
-      rolls.each do |roll|
-        raise ArgumentError, 'Invalid pin count' unless roll.is_a?(Integer) && roll >= 0 && roll <= config.max_pins
+      rolls.each do |pins|
+        raise ArgumentError, 'Invalid pin count' unless pins.is_a?(Integer) && pins >= 0 && pins <= config.max_pins
       end
 
       # Skip detailed validation for tenth frame

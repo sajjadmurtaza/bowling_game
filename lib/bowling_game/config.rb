@@ -36,13 +36,21 @@ module BowlingGame
 
     # Simple checks
     def strike?(rolls)
-      !rolls.empty? && rolls.first >= strike_threshold
+      return false if rolls.empty?
+
+      rolls.first >= strike_threshold
     end
 
     def spare?(rolls)
-      !strike?(rolls) && !rolls.empty? &&
-        rolls.length <= max_rolls_per_frame &&
-        rolls.sum == max_pins
+      !strike?(rolls) && valid_roll_count?(rolls) && spare_total?(rolls)
+    end
+
+    def spare_total?(rolls)
+      rolls.sum == max_pins
+    end
+
+    def valid_roll_count?(rolls)
+      rolls.length <= max_rolls_per_frame
     end
   end
 end

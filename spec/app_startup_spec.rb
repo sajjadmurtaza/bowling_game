@@ -3,7 +3,6 @@
 require 'spec_helper'
 require_relative '../app'
 
-# rubocop:disable RSpec/DescribeClass
 RSpec.describe 'Application Startup' do
   describe 'when run directly' do
     before do

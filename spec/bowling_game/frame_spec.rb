@@ -59,13 +59,13 @@ RSpec.describe BowlingGame::Frame do
       it 'rejects more than 2 rolls' do
         expect do
           described_class.new([3, 4, 2])
-        end.to raise_error(ArgumentError, 'Regular frame cannot have more than 2 rolls')
+        end.to raise_error(ArgumentError, 'Regular frame: too many rolls (max: 2)')
       end
 
       it 'rejects more than 10 pins total' do
         expect do
           described_class.new([6, 5])
-        end.to raise_error(ArgumentError, 'Cannot knock down more than 10 pins in regular frame')
+        end.to raise_error(ArgumentError, 'Regular frame: too many pins (max: 10)')
       end
     end
   end
@@ -81,13 +81,13 @@ RSpec.describe BowlingGame::Frame do
       it 'rejects non-strike rolls' do
         expect do
           described_class.new([9])
-        end.to raise_error(ArgumentError, 'Strike frame must have exactly one roll of 10')
+        end.to raise_error(ArgumentError, 'Strike frame must have first roll of at least 10')
       end
 
       it 'rejects multiple rolls' do
         expect do
           described_class.new([10, 0])
-        end.to raise_error(ArgumentError, 'Strike frame must have exactly one roll of 10')
+        end.to raise_error(ArgumentError, 'Strike frame: too many rolls (max: 2)')
       end
 
       it 'rejects invalid no-tap strike' do
@@ -107,7 +107,7 @@ RSpec.describe BowlingGame::Frame do
         config = BowlingGame::Config.candlepin
         expect do
           described_class.new([10, 0, 0, 0], config)
-        end.to raise_error(ArgumentError, 'Strike frame cannot exceed 3 rolls')
+        end.to raise_error(ArgumentError, 'Strike frame: too many rolls (max: 3)')
       end
 
       it 'accepts valid candlepin strike with remaining rolls' do
@@ -142,26 +142,26 @@ RSpec.describe BowlingGame::Frame do
       it 'rejects non-spare rolls' do
         expect do
           described_class.new([7, 2])
-        end.to raise_error(ArgumentError, 'Spare frame must have exactly 2 rolls summing to 10')
+        end.to raise_error(ArgumentError, 'Spare frame must have 2 rolls summing to 10')
       end
 
       it 'rejects single roll' do
         expect do
           described_class.new([10])
-        end.to raise_error(ArgumentError, 'Spare frame must have exactly 2 rolls summing to 10')
+        end.to raise_error(ArgumentError, 'Spare frame must have 2 rolls summing to 10')
       end
 
       it 'rejects more than 2 rolls' do
         expect do
           described_class.new([5, 5, 0])
-        end.to raise_error(ArgumentError, 'Spare frame must have exactly 2 rolls summing to 10')
+        end.to raise_error(ArgumentError, 'Spare frame must have 2 rolls summing to 10')
       end
 
       it 'rejects invalid candlepin spare' do
         config = BowlingGame::Config.candlepin
         expect do
           described_class.new([2, 3], config)
-        end.to raise_error(ArgumentError, 'Spare frame must have 2-3 rolls summing to 10')
+        end.to raise_error(ArgumentError, 'Spare frame must have 3 rolls summing to 10')
       end
     end
 

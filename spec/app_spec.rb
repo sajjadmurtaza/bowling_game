@@ -14,7 +14,7 @@ RSpec.describe BowlingWebApp do
   describe 'GET /' do
     it 'returns the main HTML page' do
       get '/'
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       expect(last_response.headers['Content-Type']).to include('text/html')
       expect(last_response.body).to include('Professional Bowling Scorer')
     end
@@ -25,7 +25,7 @@ RSpec.describe BowlingWebApp do
       it 'calculates score correctly' do
         get '/api/score', frames: '[[5,3],[10],[4,6]]', type: 'ten_pin'
 
-        expect(last_response.status).to eq(200)
+        expect(last_response).to have_http_status(:ok)
         expect(last_response.headers['Content-Type']).to include('application/json')
 
         response = JSON.parse(last_response.body)
@@ -40,7 +40,7 @@ RSpec.describe BowlingWebApp do
       it 'calculates score correctly' do
         get '/api/score', frames: '[[5,3,2],[10,0,0]]', type: 'candlepin'
 
-        expect(last_response.status).to eq(200)
+        expect(last_response).to have_http_status(:ok)
         response = JSON.parse(last_response.body)
         expect(response['score']).to eq(30)
         expect(response['bowling_type']).to eq('candlepin')
@@ -51,7 +51,7 @@ RSpec.describe BowlingWebApp do
       it 'returns error for empty frames' do
         get '/api/score', frames: '[]', type: 'ten_pin'
 
-        expect(last_response.status).to eq(200)
+        expect(last_response).to have_http_status(:ok)
         response = JSON.parse(last_response.body)
         expect(response['error']).to include('No frames provided')
       end
@@ -59,7 +59,7 @@ RSpec.describe BowlingWebApp do
       it 'returns error for invalid JSON' do
         get '/api/score', frames: 'invalid', type: 'ten_pin'
 
-        expect(last_response.status).to eq(200)
+        expect(last_response).to have_http_status(:ok)
         response = JSON.parse(last_response.body)
         expect(response['error']).to eq('Invalid frame data format')
       end
@@ -69,7 +69,7 @@ RSpec.describe BowlingWebApp do
       it 'uses default ten-pin type' do
         get '/api/score', frames: '[[5,3],[10],[4,6]]'
 
-        expect(last_response.status).to eq(200)
+        expect(last_response).to have_http_status(:ok)
         response = JSON.parse(last_response.body)
         expect(response['bowling_type']).to eq('ten_pin')
       end
@@ -80,7 +80,7 @@ RSpec.describe BowlingWebApp do
     it 'returns API documentation' do
       get '/api/docs'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       expect(last_response.headers['Content-Type']).to include('application/json')
 
       response = JSON.parse(last_response.body)
@@ -94,7 +94,7 @@ RSpec.describe BowlingWebApp do
     it 'handles malformed requests gracefully' do
       get '/api/score', frames: 'malformed'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       response = JSON.parse(last_response.body)
       expect(response['error']).to eq('Invalid frame data format')
     end
@@ -102,7 +102,7 @@ RSpec.describe BowlingWebApp do
     it 'handles missing frames parameter' do
       get '/api/score', type: 'ten_pin'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       response = JSON.parse(last_response.body)
       expect(response['error']).to include('Calculation error')
     end
@@ -113,7 +113,7 @@ RSpec.describe BowlingWebApp do
 
       get '/api/score', frames: '[[5,3]]', type: 'ten_pin'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       response = JSON.parse(last_response.body)
       expect(response['error']).to eq('Calculation error: Test error')
     end
@@ -121,7 +121,7 @@ RSpec.describe BowlingWebApp do
     it 'handles ArgumentError from invalid frames' do
       get '/api/score', frames: '[[15,3]]', type: 'ten_pin'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response).to have_http_status(:ok)
       response = JSON.parse(last_response.body)
       expect(response['error']).to include('Invalid pin count')
     end

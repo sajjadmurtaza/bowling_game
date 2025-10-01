@@ -76,7 +76,7 @@ module BowlingGame
     # @param frame_index [Integer] Index of the current frame
     # @return [Array<Integer>] Pins for bonus calculation
     def get_bonus_pins(frame, frame_index)
-      pins_needed = frame.strike? ? 2 : 1
+      pins_needed = frame.bonus_multiplier
       pins = []
 
       current_frame_index = frame_index + 1
