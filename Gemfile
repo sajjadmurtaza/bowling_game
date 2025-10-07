@@ -3,13 +3,17 @@
 source 'https://rubygems.org'
 
 # Specify Ruby version for consistency across environments
-ruby '3.3.8'
+ruby '3.3.5'
 
 # Core gems
 gem 'rake', '~> 13.0'
 
+# Web framework
+gem 'sinatra', '~> 3.0'
+
 # Development and testing
 group :development, :test do
+  gem 'rack-test', '~> 2.1'
   gem 'rspec', '~> 3.12'
   gem 'rubocop', '~> 1.50'
   gem 'rubocop-rspec', '~> 2.20'

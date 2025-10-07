@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎳 Professional Bowling Game Scorer</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css?v=8">
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Professional Bowling Game Scorer - Calculate scores for Ten-Pin, Candlepin, Duckpin, and No-Tap bowling">
+    <meta name="keywords" content="bowling, scorer, ten-pin, candlepin, duckpin, no-tap, calculator">
+    <meta name="author" content="Bowling Game Scorer">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎳</text></svg>">
+</head>
+<body class="bowling-container">
+    <div class="bowling-card">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎳 Professional Bowling Scorer</h1>
+        </div>
+
+        <!-- Bowling Type Selector -->
+        <div class="form-group">
+            <label for="bowlingType" class="form-label">
+                Select Bowling Type:
+            </label>
+            <select id="bowlingType" class="form-select">
+                <option value="ten_pin">🎯 Ten-Pin Bowling (Standard)</option>
+                <option value="candlepin">🕯️ Candlepin Bowling</option>
+                <option value="duckpin">🦆 Duckpin Bowling</option>
+                <option value="no_tap">⚡ No-Tap Bowling</option>
+            </select>
+        </div>
+
+        <!-- Frame Input Section -->
+        <div class="form-group">
+            <h3 class="form-label">Frame Data Input:</h3>
+            <div id="frameContainer" class="frame-container">
+                <!-- Frames will be generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button type="submit" form="bowlingForm" class="btn btn-primary">
+                🎯 Calculate Score
+            </button>
+            
+            <button type="button" onclick="document.getElementById('bowlingForm').reset(); document.getElementById('frameContainer').innerHTML=''; new BowlingGame().generateFrames();" 
+                    class="btn btn-secondary">
+                🔄 Reset Form
+            </button>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message" class="hidden"></div>
+
+        <!-- Results Section -->
+        <div id="result" class="hidden score-display">
+            <h3>🎯 Final Score</h3>
+            <div id="finalScore" class="final-score">0</div>
+            <div id="scoreBreakdown" class="score-breakdown"></div>
+        </div>
+
+        <!-- Quick Examples -->
+        <div class="examples-section">
+            <h3>📋 Quick Examples</h3>
+            <div class="examples-grid">
+                <button type="button" class="example-btn ten-pin" data-type="ten_pin">
+                    🎯 Ten-Pin
+                </button>
+                <button type="button" class="example-btn candlepin" data-type="candlepin">
+                    🕯️ Candlepin
+                </button>
+                <button type="button" class="example-btn duckpin" data-type="duckpin">
+                    🦆 Duckpin
+                </button>
+                <button type="button" class="example-btn no-tap" data-type="no_tap">
+                    ⚡ No-Tap
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hidden Form for Submission -->
+    <form id="bowlingForm" class="hidden"></form>
+
+    <!-- JavaScript -->
+    <script src="js/bowling.js"></script>
+</body>
+</html>

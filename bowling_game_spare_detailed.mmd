@@ -1,0 +1,125 @@
+graph TD
+    A["🎳 INPUT: [[5,5], [10], [4,6]]"] --> B["BowlingGame::Convenience.score()"]
+    
+    B --> C["validate_input!(frames_data)"]
+    C --> C1["✓ Array check"]
+    C --> C2["✓ Non-empty check"]
+    C --> C3["✓ ≤10 frames check"]
+    C --> C4["✓ Each frame is Array"]
+    
+    C1 --> D["game = Game.new()"]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    
+    D --> D1["@frames = []"]
+    D --> D2["@current_frame_index = 0"]
+    
+    D1 --> E["frames_data.each { |rolls| game.add_frame(rolls) }"]
+    D2 --> E
+    
+    E --> F1["FRAME 1: [5,5]"]
+    E --> F2["FRAME 2: [10]"]
+    E --> F3["FRAME 3: [4,6]"]
+    
+    F1 --> G1["validate_game_not_complete!()"]
+    F1 --> H1["validate_frame_input!([5,5])"]
+    F1 --> I1["create_frame([5,5])"]
+    
+    I1 --> I1A["tenth_frame? → false"]
+    I1 --> I1B["strike?([5,5]) → false"]
+    I1 --> I1C["spare?([5,5]) → true ✓"]
+    I1 --> I1D["Frame::Spare.new([5,5]) ✓"]
+    
+    I1D --> J1["@frames << frame"]
+    J1 --> K1["@current_frame_index = 1"]
+    
+    F2 --> G2["validate_game_not_complete!()"]
+    F2 --> H2["validate_frame_input!([10])"]
+    F2 --> I2["create_frame([10])"]
+    
+    I2 --> I2A["tenth_frame? → false"]
+    I2 --> I2B["strike?([10]) → true ✓"]
+    I2 --> I2C["Frame::Strike.new([10]) ✓"]
+    
+    I2C --> J2["@frames << frame"]
+    J2 --> K2["@current_frame_index = 2"]
+    
+    F3 --> G3["validate_game_not_complete!()"]
+    F3 --> H3["validate_frame_input!([4,6])"]
+    F3 --> I3["create_frame([4,6])"]
+    
+    I3 --> I3A["tenth_frame? → false"]
+    I3 --> I3B["strike?([4,6]) → false"]
+    I3 --> I3C["spare?([4,6]) → true ✓"]
+    I3 --> I3D["Frame::Spare.new([4,6]) ✓"]
+    
+    I3D --> J3["@frames << frame"]
+    J3 --> K3["@current_frame_index = 3"]
+    
+    K1 --> L["game.score"]
+    K2 --> L
+    K3 --> L
+    
+    L --> M["BowlingScorer.new(frames).calculate()"]
+    
+    M --> N["total_score = 0"]
+    N --> O["frames.each_with_index do |frame, index|"]
+    
+    O --> P1["FRAME 0: Spare([5,5])"]
+    O --> P2["FRAME 1: Strike([10])"]
+    O --> P3["FRAME 2: Spare([4,6])"]
+    
+    P1 --> Q1["calculate_frame_score(frame, 0)"]
+    Q1 --> Q1A["base_score = 10"]
+    Q1 --> Q1B["bonus_score = calculate_bonus_score()"]
+    Q1B --> Q1B1["frame.spare? → true"]
+    Q1B --> Q1B2["tenth_frame?(0) → false"]
+    Q1B --> Q1B3["get_bonus_pins(Spare, 0)"]
+    Q1B3 --> Q1B3A["pins_needed = 1"]
+    Q1B3 --> Q1B3B["next_frame = Strike([10])"]
+    Q1B3 --> Q1B3C["bonus_pins(1) = [10]"]
+    Q1B3 --> Q1B3D["bonus_score = 10"]
+    Q1 --> Q1C["frame_total = 20"]
+    Q1 --> Q1D["total_score = 20"]
+    
+    P2 --> Q2["calculate_frame_score(frame, 1)"]
+    Q2 --> Q2A["base_score = 10"]
+    Q2 --> Q2B["bonus_score = calculate_bonus_score()"]
+    Q2B --> Q2B1["frame.strike? → true"]
+    Q2B --> Q2B2["tenth_frame?(1) → false"]
+    Q2B --> Q2B3["get_bonus_pins(Strike, 1)"]
+    Q2B3 --> Q2B3A["pins_needed = 2"]
+    Q2B3 --> Q2B3B["next_frame = Spare([4,6])"]
+    Q2B3 --> Q2B3C["bonus_pins(2) = [4,6]"]
+    Q2B3 --> Q2B3D["bonus_score = 10"]
+    Q2 --> Q2C["frame_total = 20"]
+    Q2 --> Q2D["total_score = 40"]
+    
+    P3 --> Q3["calculate_frame_score(frame, 2)"]
+    Q3 --> Q3A["base_score = 10"]
+    Q3 --> Q3B["bonus_score = calculate_bonus_score()"]
+    Q3B --> Q3B1["frame.spare? → true"]
+    Q3B --> Q3B2["tenth_frame?(2) → false"]
+    Q3B --> Q3B3["get_bonus_pins(Spare, 2)"]
+    Q3B3 --> Q3B3A["pins_needed = 1"]
+    Q3B3 --> Q3B3B["current_frame_index = 3"]
+    Q3B3 --> Q3B3C["3 < 3 → false (no more frames)"]
+    Q3B3 --> Q3B3D["bonus_score = 0"]
+    Q3 --> Q3C["frame_total = 10"]
+    Q3 --> Q3D["total_score = 50"]
+    
+    Q1D --> R["return total_score = 50"]
+    Q2D --> R
+    Q3D --> R
+    
+    R --> S["🎯 FINAL RESULT: 50 points"]
+    
+    style A fill:#e1f5fe
+    style S fill:#c8e6c9
+    style I1D fill:#f3e5f5
+    style I2C fill:#ffebee
+    style I3D fill:#f3e5f5
+    style Q1D fill:#f3e5f5
+    style Q2D fill:#ffebee
+    style Q3D fill:#f3e5f5
